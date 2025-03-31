@@ -5,6 +5,7 @@ import {UserMenu} from "./UserMenu";
 import {Link} from "react-router";
 import {useAppStore} from "../stores/AppStore";
 import I18n from "../locale/I18n";
+import CustomLogoIcon from "../icons/govconext-logo.svg";
 
 export const Header = () => {
 
@@ -15,6 +16,7 @@ export const Header = () => {
             <div className="header-inner">
                 <Link className="logo" to={"/"}>
                     <Logo label={I18n.t("header.title")}
+                          CustomLogo={CustomLogoIcon}
                           position={LogoType.Bottom}
                           color={LogoColor.White}/>
                 </Link>
