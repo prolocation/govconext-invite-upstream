@@ -136,6 +136,9 @@ public class MailBox {
         variables.put("useEduID", invitation.isEduIDOnly());
 
         Map<String, String> images = new HashMap<>();
+        if (invitation.isEduIDOnly()) {
+            images.put("govIDLogo", "templates/govID-logo.png");
+        }
         images.put("logoGovconext", "templates/logo-govconext.png");
 
         String cause;
