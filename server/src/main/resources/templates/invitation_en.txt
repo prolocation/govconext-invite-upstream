@@ -1,9 +1,9 @@
-You have been invited to SURFconext Invite.
+You have been invited to govconext Invite.
 Click the link below to accept the invitation.
 
 {{{url}}}
 
-You have been invited to become a {{role}} in SURFconext Invite. If you don't want to accept this
+You have been invited to become a {{role}} in govconext Invite. If you don't want to accept this
             invitation, just ignore or delete this message.
 
 {{> footer_en.txt}}

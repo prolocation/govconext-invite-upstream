@@ -99,7 +99,7 @@ public class MailBox {
                     .flatMap(idp -> ImageEmbedder.fetchAsDataUrl(idp.getLogoUrl()))
                     .orElse(null));
         } else {
-            variables.put("institutionName", "SURF");
+            variables.put("institutionName", "govconext");
             variables.put("isInstitutionSurf", true);
         }
         optionalIdpName.ifPresent(idpName -> variables.put("idpName", idpName));
@@ -136,10 +136,7 @@ public class MailBox {
         variables.put("useEduID", invitation.isEduIDOnly());
 
         Map<String, String> images = new HashMap<>();
-        if (invitation.isEduIDOnly()) {
-            images.put("eduIDLogo", "templates/eduID-logo-square.png");
-        }
-        images.put("logoSurfBlack", "templates/logo-surf-black.png");
+        images.put("logoGovconext", "templates/logo-govconext.png");
 
         String cause;
         if (provisionable instanceof User user) {
@@ -225,7 +222,7 @@ public class MailBox {
                 title,
                 invitee.getName(),
                 variables,
-                Map.of("logoSurfBlack", "templates/logo-surf-black.png"),
+                Map.of("logoGovconext", "templates/logo-govconext.png"),
                 inviter.getEmail());
     }
 

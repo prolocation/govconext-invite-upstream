@@ -1,11 +1,11 @@
 {
   "en": {
-    "newInvitation": "Invitation for %s at SURFconext Invite",
+    "newInvitation": "Invitation for %s at govconext Invite",
     "roleExpirationNotification": "%s role %s expiration notification",
     "invitationAccepted": "Invitation accepted by %s"
   },
   "nl": {
-    "newInvitation": "Uitnodiging voor %s bij SURFconext Invite",
+    "newInvitation": "Uitnodiging voor %s bij govconext Invite",
     "roleExpirationNotification": "%s rol %s verloopt",
     "invitationAccepted": "Uitnodiging geaccepteerd door %s"
   }

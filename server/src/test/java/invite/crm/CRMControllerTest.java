@@ -192,7 +192,7 @@ class CRMControllerTest extends AbstractMailTest {
         assertEquals(1, toAddresses.size());
         assertEquals("jdoe@example.com", toAddresses.getFirst().toString());
         assertTrue(mimeMessageParser.getHtmlContent()
-                .contains("Invitation for Beveiligingsverantwoordelijke for Inc. Corporated at SURFconext Invite"));
+                .contains("Invitation for Beveiligingsverantwoordelijke for Inc. Corporated at govconext Invite"));
 
         List<Invitation> invitations = invitationRepository.findByCrmContactIdAndCrmOrganisationId(
                 crmContactID, crmOrganisationID);
@@ -265,7 +265,7 @@ class CRMControllerTest extends AbstractMailTest {
         assertEquals(1, toAddresses.size());
         assertEquals("jdoe@example.com", toAddresses.getFirst().toString());
         assertTrue(mimeMessageParser.getHtmlContent()
-                .contains("Invitation for Beveiligingsverantwoordelijke for Inc. Corporated at SURFconext Invite"));
+                .contains("Invitation for Beveiligingsverantwoordelijke for Inc. Corporated at govconext Invite"));
 
         List<Invitation> invitations = invitationRepository.findByCrmContactIdAndCrmOrganisationId(
                 crmContactID, crmOrganisationID);
@@ -300,7 +300,7 @@ class CRMControllerTest extends AbstractMailTest {
 
         MimeMessageParser latetestMimeMessageParser = mailMessage();
         assertTrue(latetestMimeMessageParser.getHtmlContent()
-                .contains("Invitation for SURFconextbeheerder for Inc. Corporated at SURFconext Invite"));
+                .contains("Invitation for SURFconextbeheerder for Inc. Corporated at govconext Invite"));
 
     }
 
@@ -663,7 +663,7 @@ class CRMControllerTest extends AbstractMailTest {
         assertTrue(savedInvitation.getExpiryDate().isAfter(Instant.now().plus(13, ChronoUnit.DAYS)));
 
         MimeMessageParser mailMessage = mailMessage();
-        assertEquals("Invitation for Mail at SURFconext Invite", mailMessage.getSubject());
+        assertEquals("Invitation for Mail at govconext Invite", mailMessage.getSubject());
     }
 
     @Test
