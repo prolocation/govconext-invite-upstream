@@ -179,7 +179,7 @@ const en = {
         yourRole: "Your role",
         description: "Description",
         descriptionPlaceHolder: "The description of the role",
-        isCrm: "mijnSURF role",
+        isCrm: "mijnGOV role",
         noResults: "No roles are found",
         noMember: "No member",
         searchPlaceHolder: "Search for roles...",
@@ -267,7 +267,7 @@ const en = {
         requestedAuthnContext: "ACR value",
         requestedAuthnContextPlaceHolder: "Choose a ACR value for user stepup...",
         requestedAuthnContextWarning: "To enforce the selected ACR also on the application(s) {{applications}}, " +
-            "additional configuration is needed on the eduID Identity Provider. " +
+            "additional configuration is needed on the govID Identity Provider. " +
             "Please contact <a href=\"mailto:ondersteuning@govroam.nl\">ondersteuning@govroam.nl</a> to request this change.",
         new: "Invite role manager or inviter",
         newInvitation: "Invite inviter",
@@ -471,8 +471,8 @@ const en = {
         manageService: "The required application from govconext, with may have an optional provisioning",
         defaultExpiryDays: "The default number of days the role will expire, from the moment a user has accepted the invitation for this role",
         enforceEmailEqualityTooltip: "When checked the invitee must accept the invitation with an account with the email address where the invitation was sent to",
-        eduIDOnlyTooltip: "When checked the invitees will be required to log in with eduID",
-        requestedAuthnContextTooltip: "The user will be forced to step up the authentication when logging in with eduID with the specified ACR",
+        eduIDOnlyTooltip: "When checked the invitees will be required to log in with govID",
+        requestedAuthnContextTooltip: "The user will be forced to step up the authentication when logging in with govID with the specified ACR",
         roleExpiryDateTooltip: "The end date of this role. After this date the role is removed from the user.",
         expiryDateTooltip: "The date on which this invitation expires",
         inviterDisplayName: "The functional address which will used in the invitations of the role.<br><br>Default the name of the inviter is show.",
@@ -586,10 +586,10 @@ const en = {
         noResults: "Yeah, no user-roles to be expired within one month"
     },
     requestedAuthnContext: {
-        EduIDLinkedInstitution: "eduID linked institution",
-        EduIDValidatedName: "eduID validated name",
-        ValidateNamesExternal: "eduID validated name by an external (non institutional) source",
-        EduIDRequireStudentAffiliation: "eduID required student affiliation",
+        EduIDLinkedInstitution: "govID linked institution",
+        EduIDValidatedName: "govID validated name",
+        ValidateNamesExternal: "govID validated name by an external (non institutional) source",
+        EduIDRequireStudentAffiliation: "govID required student affiliation",
         TransparentAuthnContext: "Application provides ACR value"
     },
     userRoleAudit: {

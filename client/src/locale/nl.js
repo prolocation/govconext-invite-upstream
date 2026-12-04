@@ -179,7 +179,7 @@ const nl = {
         yourRole: "Jouw rol",
         description: "Omschrijving",
         descriptionPlaceHolder: "Omschrijving van het doel van de rol",
-        isCrm: "mijnSURF rol",
+        isCrm: "mijnGOV rol",
         noResults: "Geen rollen gevonden",
         noMember: "Geen lid",
         searchPlaceHolder: "Zoek rollen...",
@@ -201,8 +201,8 @@ const nl = {
         createFlash: "Rol {{name}} is aangemaakt",
         updateFlash: "Rol {{name}} is bijgewerkt",
         unknownInManage: "Onbekend in Manage",
-        unknownInManageToolTip: "De applicatie voor deze rol is verwijderd in de SURF backend. Neem contact op met <a href=\"mailto:ondersteuning@govroam.nl\">ondersteuning@govroam.nl</a> om dit op te lossen.",
-        unknownInManageDisabled: "De applicatie voor deze rol is verwijderd in de SURF backend. Daarom kan je geen nieuwe gebruikers uitnodigen. Neem contact op met <a href=\"mailto:ondersteuning@govroam.nl\">ondersteuning@govroam.nl</a> om dit op te lossen.",
+        unknownInManageToolTip: "De applicatie voor deze rol is verwijderd in de GOV backend. Neem contact op met <a href=\"mailto:ondersteuning@govroam.nl\">ondersteuning@govroam.nl</a> om dit op te lossen.",
+        unknownInManageDisabled: "De applicatie voor deze rol is verwijderd in de GOV backend. Daarom kan je geen nieuwe gebruikers uitnodigen. Neem contact op met <a href=\"mailto:ondersteuning@govroam.nl\">ondersteuning@govroam.nl</a> om dit op te lossen.",
         consequences: {
             info: "De volgende gebruikers verliezen toegang tot deze rol:",
             userInfo: "{{name}} ({{authority}}), laatste activiteit {{lastActivity}}",
@@ -263,11 +263,11 @@ const nl = {
         expired: "Verlopen",
         mine: "Mijn open uitnodigingen",
         enforceEmailEquality: "E-mailadres moet overeenkomen",
-        eduIDOnly: "Uitsluitend eduID",
+        eduIDOnly: "Uitsluitend govID",
         requestedAuthnContext: "ACR waarde",
         requestedAuthnContextPlaceHolder: "Kies een ACR waarde voor de gebruiker stepup...",
         requestedAuthnContextWarning: "Om de geselecteerde ACR ook af te dwingen op de applicatie(s) {{applications}} " +
-            ", is aanvullende configuratie nodig voor de eduID-identiteitsprovider. " +
+            ", is aanvullende configuratie nodig voor de govID-identiteitsprovider. " +
             "Neem contact op met <a href=\"mailto: ondersteuning@govroam.nl\">ondersteuning@govroam.nl</a> om deze wijziging aan te vragen.",
         new: "Nodig rolmanager of uitnodiger uit",
         newInvitation: "Nodig uitnodiger uit",
@@ -471,8 +471,8 @@ const nl = {
         manageService: "De vereiste applicatie uit govconext, die optioneel een provisioning heeft.",
         defaultExpiryDays: "Het standaardaantal dagen waarna de rol verloopt, gerekend vanaf het moment dat de gebruiker de uitnodiging voor de rol accepteert.",
         enforceEmailEqualityTooltip: "Indien ingeschakeld moet de genodigde de uitnodiging accepteren met een account dat hetzelfde e-mailadres voert als waarheen deze uitnodiging gestuurd is",
-        eduIDOnlyTooltip: "Indien ingeschakeld moeten de genodigden eduID gebruiken om in te loggen bij het accepteren",
-        requestedAuthnContextTooltip: "De gebruiker wordt gedwongen de authenticatie te verhogen bij het inloggen met eduID met de opgegeven ACR",
+        eduIDOnlyTooltip: "Indien ingeschakeld moeten de genodigden govID gebruiken om in te loggen bij het accepteren",
+        requestedAuthnContextTooltip: "De gebruiker wordt gedwongen de authenticatie te verhogen bij het inloggen met govID met de opgegeven ACR",
         roleExpiryDateTooltip: "De einddatum van deze rol. Na deze datum wordt de rol verwijderd bij de gebruiker.",
         expiryDateTooltip: "De datum waarop deze uitnodiging verloopt",
         inviterDisplayName: "De specifieke naam van de uitnodiger zal worden getoond in de uitnodiging.<br><br>Standaard tonen we de naam van de daadwerkelijke uitnodiger.",
@@ -586,10 +586,10 @@ const nl = {
         noResults: "Yeah, no user-roles to be expired within one month"
     },
     requestedAuthnContext: {
-        EduIDLinkedInstitution: "eduID gekoppelde instelling",
-        EduIDValidatedName: "eduID gevalideerde naam",
-        ValidateNamesExternal: "eduID gevalideerde naam bij een externe (niet institutioneel) bron",
-        EduIDRequireStudentAffiliation: "eduID verplicht student affiliation",
+        EduIDLinkedInstitution: "govID gekoppelde instelling",
+        EduIDValidatedName: "govID gevalideerde naam",
+        ValidateNamesExternal: "govID gevalideerde naam bij een externe (niet institutioneel) bron",
+        EduIDRequireStudentAffiliation: "govID verplicht student affiliation",
         TransparentAuthnContext: "Application levert zelf ACR waarde"
     },
     userRoleAudit: {
