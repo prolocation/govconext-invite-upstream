@@ -20,6 +20,7 @@ import lombok.SneakyThrows;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -86,6 +87,7 @@ public class MailBox {
         String title = String.format(subjects.get(language.name()).get("newInvitation"),
                 invitation.getRoles().stream().map(role -> role.getRole().getName()).collect(Collectors.joining(", ")));
         Map<String, Object> variables = new HashMap<>();
+        Map<String, EmbeddedImage> remoteImages = new HashMap<>();
         variables.put("groupedProviders", groupedProviders);
         variables.put("title", title);
         variables.put("language", language.name());
@@ -95,12 +97,15 @@ public class MailBox {
             variables.put("institutionName", identityProvider
                     .map(idp -> idp.getName())
                     .orElse(user.getSchacHomeOrganization()));
-            variables.put("institutionLogoUrl", identityProvider
-                    .flatMap(idp -> ImageEmbedder.fetchAsDataUrl(idp.getLogoUrl()))
-                    .orElse(null));
+            //Without a usable logo, the template falls back to the govconext logo
+            identityProvider
+                    .flatMap(idp -> ImageEmbedder.fetchImage(idp.getLogoUrl()))
+                    .ifPresent(image -> {
+                        remoteImages.put("institutionLogo", image);
+                        variables.put("institutionLogo", true);
+                    });
         } else {
             variables.put("institutionName", "govconext");
-            variables.put("isInstitutionSurf", true);
         }
         optionalIdpName.ifPresent(idpName -> variables.put("idpName", idpName));
         variables.put("roles", splitListSemantically(invitation.getRoles().stream()
@@ -152,6 +157,7 @@ public class MailBox {
                 cause,
                 variables,
                 images,
+                remoteImages,
                 invitation.getEmail());
     }
 
@@ -202,6 +208,7 @@ public class MailBox {
                 "RoleExpirationNotifier",
                 variables,
                 Collections.emptyMap(),
+                Collections.emptyMap(),
                 userRole.getUser().getEmail());
     }
 
@@ -226,6 +233,7 @@ public class MailBox {
                 invitee.getName(),
                 variables,
                 Map.of("logoGovconext", "templates/logo-govconext.png"),
+                Collections.emptyMap(),
                 inviter.getEmail());
     }
 
@@ -238,6 +246,7 @@ public class MailBox {
                             String cause,
                             Map<String, Object> variables,
                             Map<String, String> images,
+                            Map<String, EmbeddedImage> remoteImages,
                             String... to) throws MessagingException, IOException {
         String htmlText = this.mailTemplate(templateName + ".html", variables);
         String plainText = this.mailTemplate(templateName + ".txt", variables);
@@ -250,6 +259,10 @@ public class MailBox {
         helper.setFrom(emailFrom);
 
         addInlineImages(helper, images);
+        for (Map.Entry<String, EmbeddedImage> entry : remoteImages.entrySet()) {
+            EmbeddedImage image = entry.getValue();
+            helper.addInline(entry.getKey(), new ByteArrayResource(image.content()), image.contentType());
+        }
         message.saveChanges();
 
         LOG.info(String.format("Sending email %s to %s by user %s with ID %s",

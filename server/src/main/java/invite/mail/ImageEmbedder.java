@@ -8,13 +8,12 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Base64;
+import java.util.HexFormat;
 import java.util.Optional;
 
 public class ImageEmbedder {
 
     private static final Log LOG = LogFactory.getLog(ImageEmbedder.class);
-    private static final String DEFAULT_CONTENT_TYPE = "image/png";
     private static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient();
     private static final int MAX_IMAGE_BYTES = 1 * 1024 * 1024; // 1 MegaByte
 
@@ -22,12 +21,13 @@ public class ImageEmbedder {
     }
 
     /**
-     * Fetches a remote image and returns it as a data: URL for use in an HTML.
+     * Fetches a remote image, to be attached inline (cid:) to an email. Mail clients like Gmail strip data: URLs and do
+     * not render SVG, therefore only PNG, JPEG and GIF are accepted. The type is determined by the actual content.
      *
      * @param imageUrl the absolute URL of the image to fetch
-     * @return the data: URL, or empty if the image cannot be fetched
+     * @return the image, or empty if the image cannot be fetched or is not supported by mail clients
      */
-    public static Optional<String> fetchAsDataUrl(String imageUrl) {
+    public static Optional<EmbeddedImage> fetchImage(String imageUrl) {
         try {
             HttpRequest request = HttpRequest.newBuilder().uri(URI.create(imageUrl)).build();
             HttpResponse<InputStream> response = HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofInputStream());
@@ -37,11 +37,12 @@ public class ImageEmbedder {
                 return Optional.empty();
             }
 
-            String contentType = response.headers()
-                    .firstValue("Content-Type")
-                    .orElse(DEFAULT_CONTENT_TYPE);
-
-            return Optional.of(toDataUrl(contentType, body.get()));
+            Optional<String> contentType = detectContentType(body.get());
+            if (contentType.isEmpty()) {
+                LOG.warn(String.format("Image at %s is not a PNG, JPEG or GIF (status %s); not used in email",
+                        imageUrl, response.statusCode()));
+            }
+            return contentType.map(type -> new EmbeddedImage(type, body.get()));
         } catch (Exception e) {
             LOG.warn(String.format("Error fetching image from %s: %s", imageUrl, e.getMessage()));
             return Optional.empty();
@@ -63,7 +64,17 @@ public class ImageEmbedder {
         }
     }
 
-    private static String toDataUrl(String contentType, byte[] body) {
-        return "data:" + contentType + ";base64," + Base64.getEncoder().encodeToString(body);
+    private static Optional<String> detectContentType(byte[] body) {
+        String header = HexFormat.of().formatHex(body, 0, Math.min(body.length, 8));
+        if (header.startsWith("89504e470d0a1a0a")) {
+            return Optional.of("image/png");
+        }
+        if (header.startsWith("ffd8ff")) {
+            return Optional.of("image/jpeg");
+        }
+        if (header.startsWith("47494638")) {
+            return Optional.of("image/gif");
+        }
+        return Optional.empty();
     }
 }
