@@ -25,7 +25,7 @@ const en = {
             ["Groups", "<p>The roles are actually group memberships that can be used in govconext authorisation rules, or provisioned as attributes or to external SCIM APIs.</p>", false]
         ],
         footer: "<p>govconext Invite offers access management to govconext-connected applications.</p>" +
-            "<p>Do you want to know more? <a href='https://wiki.support.govroam.nl/wiki/spaces/govconext/overview-en'>Read more</a>.</p>",
+            "<p>Do you want to know more? <a href='https://wiki.support.govroam.nl/wiki/spaces/govconext/overview'>Read more</a>.</p>",
     },
     header: {
         title: "govconext Invite",
