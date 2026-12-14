@@ -47,13 +47,16 @@ public class AttributeAggregatorController {
     private final UserRepository userRepository;
     private final Manage manage;
     private final String groupUrnPrefix;
+    private final String crmUrnPrefix;
 
     public AttributeAggregatorController(UserRepository userRepository,
                                          Manage manage,
-                                         @Value("${voot.group_urn_domain}") String groupUrnPrefix) {
+                                         @Value("${voot.group_urn_domain}") String groupUrnPrefix,
+                                         @Value("${crm.autorisatie-urn-prefix:" + GroupURN.DEFAULT_CRM_URN_PREFIX + "}") String crmUrnPrefix) {
         this.userRepository = userRepository;
         this.manage = manage;
         this.groupUrnPrefix = groupUrnPrefix;
+        this.crmUrnPrefix = crmUrnPrefix;
     }
 
     @GetMapping("/{unspecified_id}")
@@ -102,8 +105,8 @@ public class AttributeAggregatorController {
                     .findFirst()
                     .ifPresent(role -> {
                         Organisation organisation = role.getOrganisation();
-                        userRoleList.add(Map.of(AUTORISATIE, "urn:mace:surfnet.nl:surfnet.nl:sab:organizationCode:" + organisation.getCrmOrganisationAbbrevation()));
-                        userRoleList.add(Map.of(AUTORISATIE, "urn:mace:surfnet.nl:surfnet.nl:sab:organizationGUID:" + organisation.getCrmOrganisationId()));
+                        userRoleList.add(Map.of(AUTORISATIE, crmUrnPrefix + ":organizationCode:" + organisation.getCrmOrganisationAbbrevation()));
+                        userRoleList.add(Map.of(AUTORISATIE, crmUrnPrefix + ":organizationGUID:" + organisation.getCrmOrganisationId()));
                     });
         }
         LOG.debug(String.format("Returning %o roles for AA request for user: %s and service %s", userRoleList.size(), unspecifiedId, spEntityId));
@@ -113,7 +116,7 @@ public class AttributeAggregatorController {
 
     private Map<String, String> parseUserRole(UserRole userRole) {
         Role role = userRole.getRole();
-        String urn = GroupURN.urnFromRole(groupUrnPrefix, role);
+        String urn = GroupURN.urnFromRole(groupUrnPrefix, crmUrnPrefix, role);
         return Map.of(StringUtils.hasText(role.getCrmRoleId()) ? AUTORISATIE : ID, urn);
     }
 

@@ -96,6 +96,7 @@ public class ProvisioningServiceDefault implements ProvisioningService {
     private final Manage manage;
     private final ObjectMapper objectMapper;
     private final String groupUrnPrefix;
+    private final String crmUrnPrefix;
     private final GraphClient graphClient;
     private final EvaClient evaClient;
     private final KeyStore keyStore;
@@ -110,6 +111,7 @@ public class ProvisioningServiceDefault implements ProvisioningService {
                                       KeyStore keyStore,
                                       EduID eduID,
                                       @Value("${voot.group_urn_domain}") String groupUrnPrefix,
+                                      @Value("${crm.autorisatie-urn-prefix:" + GroupURN.DEFAULT_CRM_URN_PREFIX + "}") String crmUrnPrefix,
                                       @Value("${config.eduid-idp-schac-home-organization}") String eduidIdpSchacHomeOrganization,
                                       @Value("${config.server-url}") String serverBaseURL) {
         this.userRoleRepository = userRoleRepository;
@@ -119,6 +121,7 @@ public class ProvisioningServiceDefault implements ProvisioningService {
         this.objectMapper = objectMapper;
         this.keyStore = keyStore;
         this.groupUrnPrefix = groupUrnPrefix;
+        this.crmUrnPrefix = crmUrnPrefix;
         this.eduID = eduID;
         this.graphClient = new GraphClient(serverBaseURL, eduidIdpSchacHomeOrganization, keyStore, objectMapper);
         this.evaClient = new EvaClient(keyStore, remoteProvisionedUserRepository);
@@ -486,7 +489,7 @@ public class ProvisioningServiceDefault implements ProvisioningService {
                                 .findByManageProvisioningIdAndRole(provisioning.getId(), role)
                                 .ifPresent(remoteProvisionedGroup -> {
                                     String remoteIdentifier = remoteProvisionedGroup.getRemoteIdentifier();
-                                    String externalId = GroupURN.urnFromRole(groupUrnPrefix, role);
+                                    String externalId = GroupURN.urnFromRole(groupUrnPrefix, crmUrnPrefix, role);
                                     String groupRequest = prettyJson(new GroupRequest(externalId, remoteIdentifier, role.getName(), Collections.emptyList()));
                                     this.deleteRequest(provisioning, groupRequest, role, remoteIdentifier);
                                     this.remoteProvisionedGroupRepository.delete(remoteProvisionedGroup);
@@ -499,7 +502,7 @@ public class ProvisioningServiceDefault implements ProvisioningService {
                 .filter(StringUtils::hasText)
                 .map(Member::new)
                 .toList();
-        String externalId = GroupURN.urnFromRole(groupUrnPrefix, role);
+        String externalId = GroupURN.urnFromRole(groupUrnPrefix, crmUrnPrefix, role);
         return prettyJson(new GroupRequest(externalId, remoteGroupScimIdentifier, role.getName(), members));
     }
 

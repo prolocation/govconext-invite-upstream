@@ -311,7 +311,8 @@ De `externalId` van een groep is de URN van de rol. Standaard wordt deze
 opgebouwd uit het geconfigureerde URN-prefix, de identifier van de rol en de
 naam van de rol (`{prefix}:{identifier}:{rolnaam}`). Voor rollen afkomstig
 uit SURF Teams wordt de URN van de rol zelf gebruikt, en voor rollen uit het
-CRM `urn:mace:surfnet.nl:surfnet.nl:sab:role:{rolnaam}`.
+CRM `{crm-prefix}:role:{rolnaam}` (`crm.autorisatie-urn-prefix`, standaard
+`urn:mace:surfnet.nl:surfnet.nl:sab`).
 
 #### Request
 

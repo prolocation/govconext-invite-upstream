@@ -8,6 +8,8 @@ import java.text.Normalizer;
 
 public class GroupURN {
 
+    public static final String DEFAULT_CRM_URN_PREFIX = "urn:mace:surfnet.nl:surfnet.nl:sab";
+
     private GroupURN() {
     }
 
@@ -23,10 +25,14 @@ public class GroupURN {
     }
 
     public static String urnFromRole(String groupUrnPrefix, Role role) {
+        return urnFromRole(groupUrnPrefix, DEFAULT_CRM_URN_PREFIX, role);
+    }
+
+    public static String urnFromRole(String groupUrnPrefix, String crmUrnPrefix, Role role) {
         if (role.isTeamsOrigin()) {
             return role.getUrn();
         } else if (StringUtils.hasText(role.getCrmRoleId())) {
-            return "urn:mace:surfnet.nl:surfnet.nl:sab:role:" + role.getCrmRoleName();
+            return crmUrnPrefix + ":role:" + role.getCrmRoleName();
         }
         return String.format("%s:%s:%s",
                 groupUrnPrefix,

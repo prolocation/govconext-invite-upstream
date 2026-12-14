@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 IMAGENAME="ghcr.io/openconext/openconext-invite/inviteserver"
-VERSION=1.2.4
+VERSION=1.2.4-1
 
 mvn clean install -DskipTests
 docker build --tag ${IMAGENAME}:${VERSION} -f docker/Dockerfile .

@@ -110,6 +110,9 @@ crm:
   # The crm-config-resource can an absolute file path, e.g. file:///opt/openconext/invite/crm_config.json or
   # a classpath entry
   crm-config-resource: "classpath:/crm/crm_config.json"
+  # Prefix of the URNs for CRM roles, e.g. {prefix}:role:{name}, {prefix}:organizationCode:{code} and
+  # {prefix}:organizationGUID:{guid}. Used in the attribute aggregation, VOOT and SCIM (externalId) API's
+  autorisatie-urn-prefix: "urn:mace:surfnet.nl:surfnet.nl:sab"
 
 super-admin:
   users:

@@ -36,11 +36,14 @@ public class VootController {
 
     private final UserRepository userRepository;
     private final String groupUrnPrefix;
+    private final String crmUrnPrefix;
 
     public VootController(UserRepository userRepository,
-                          @Value("${voot.group_urn_domain}") String groupUrnPrefix) {
+                          @Value("${voot.group_urn_domain}") String groupUrnPrefix,
+                          @Value("${crm.autorisatie-urn-prefix:" + GroupURN.DEFAULT_CRM_URN_PREFIX + "}") String crmUrnPrefix) {
         this.userRepository = userRepository;
         this.groupUrnPrefix = groupUrnPrefix;
+        this.crmUrnPrefix = crmUrnPrefix;
     }
 
     @GetMapping("/{unspecified_id}")
@@ -70,7 +73,7 @@ public class VootController {
     private Map<String, String> parseUserRole(UserRole userRole) {
         Map<String, String> res = new HashMap<>();
         Role role = userRole.getRole();
-        String urn = GroupURN.urnFromRole(groupUrnPrefix, role);
+        String urn = GroupURN.urnFromRole(groupUrnPrefix, crmUrnPrefix, role);
         res.put("urn", urn);
         res.put("name", role.getName());
         return res;

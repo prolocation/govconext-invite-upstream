@@ -32,4 +32,16 @@ class GroupURNTest {
         String urn = GroupURN.urnFromRole("prefix", role);
         assertEquals(String.format("prefix:%s:expected_short_name_yep", identifier), urn);
     }
+
+    @Test
+    void urnFromCrmRole() {
+        Role role = new Role();
+        role.setCrmRoleId(UUID.randomUUID().toString());
+        role.setCrmRoleName("govconextverantwoordelijke");
+
+        assertEquals("urn:mace:surfnet.nl:surfnet.nl:sab:role:govconextverantwoordelijke",
+                GroupURN.urnFromRole("prefix", role));
+        assertEquals("urn:govroam:govroam.nl:govconext.nl:gab:role:govconextverantwoordelijke",
+                GroupURN.urnFromRole("prefix", "urn:govroam:govroam.nl:govconext.nl:gab", role));
+    }
 }
